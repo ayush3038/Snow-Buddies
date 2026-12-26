@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snow Buddies</title>
+  <meta name="description" content="A two-player snow game played side by side on two devices. Sweep snow, roll snowballs, build snowmen, and toss snowballs onto your friend's screen.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <header id="hud" hidden>
+    <div class="hud-left">
+      <button id="btn-home" class="icon-btn" title="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Home</span>
+      </button>
+      <div id="status" class="pill"></div>
+    </div>
+    <div class="hud-actions">
+      <span id="snowman-count" class="pill" title="Snowmen built">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="12" cy="15" r="5"/></svg>
+        <span id="snowman-num">0</span>
+      </span>
+      <button id="btn-invite" class="icon-btn" title="Copy invite link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Invite</span>
+      </button>
+      <button id="btn-theme" class="icon-btn" title="Switch day/night mode" aria-label="Switch day/night mode">
+        <svg id="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btn-sound" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="2" y1="2" x2="22" y2="22" stroke-width="2.5"/></svg>
+      </button>
+      <button id="btn-reset" class="icon-btn" title="Reset snow" aria-label="Reset snow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button id="btn-help" class="icon-btn" title="Controls" aria-label="Controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="help-toast" class="toast" hidden>
+    <strong>How to play:</strong> Drag snow to sweep · Scoop from ground or grab snowballs · Roll slowly along ground to grow · Flick to throw across to your friend · Stack 3 for a snowman.
+  </div>
+
+  <div id="menu">
+    <div class="menu-card">
+      <div class="menu-top">
+        <h1>Snow Buddies</h1>
+        <button id="btn-menu-theme" class="icon-btn" type="button" title="Switch day/night mode" aria-label="Switch day/night mode">
+          <svg id="menu-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="menu-icon-moon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <p class="subtitle">Share the same code with your friend, then pick the seat that matches where you’re sitting.</p>
+      <div class="code-row">
+        <input id="code" maxlength="8" aria-label="Game code" placeholder="CODE">
+        <button id="btn-copy-code" type="button" class="icon-btn" title="Copy invite link" aria-label="Copy invite link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="seat-buttons">
+        <button id="L" class="seat-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>I sit on the LEFT</span>
+        </button>
+        <button id="R" class="seat-btn">
+          <span>I sit on the RIGHT</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="hint">Works side-by-side on two phones, tablets, or laptops.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
