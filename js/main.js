@@ -107,7 +107,7 @@ function copyInviteLink(btn) {
           }, 1500);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }
 }
 
@@ -568,9 +568,8 @@ function frame(now) {
         state.dirty = true;
       }
     }
-    const statusText = `Code ${state.code} · ${state.side ? 'Right' : 'Left'} · ${
-      state.netMsg || (state.friend ? 'Friend here' : 'Waiting for friend…')
-    }`;
+    const statusText = `Code ${state.code} · ${state.side ? 'Right' : 'Left'} · ${state.netMsg || (state.friend ? 'Friend here' : 'Waiting for friend…')
+      }`;
     if ($('status').textContent !== statusText) $('status').textContent = statusText;
   }
 
